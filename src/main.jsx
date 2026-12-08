@@ -7,13 +7,14 @@ gsap.registerPlugin(ScrollTrigger)
 import './style.css'
 
 const projects = [
-  {n:'01', title:'SignSpeak', type:'AI · Accessibility · Mobile', desc:'A sign-language technology project focused on making communication more accessible through speech and sign workflows.', tags:['AI','Computer Vision','Flutter'], tone:'lime', href:'https://github.com/JosephMponda'},
-  {n:'02', title:'GrandGaze', type:'Healthcare · Django · EMR', desc:'An electronic medical record platform designed around practical clinical workflows and reliable health data management.', tags:['Django','PostgreSQL','Python'], tone:'blue', href:'https://github.com/JosephMponda/GrandGaze'},
-  {n:'03', title:'Project Luso', type:'Marketplace · Laravel', desc:'A multi-vendor services marketplace with structured backend workflows and local payment integration planning.', tags:['Laravel','PHP','MySQL'], tone:'orange', href:'https://github.com/PeanutIncRepo/Project-Luso'},
-  {n:'04', title:'Smart Cane', type:'Embedded Systems · Assistive Tech', desc:'An assistive mobility concept exploring sensor-based obstacle awareness and practical feedback for users.', tags:['Sensors','Electronics','Prototyping'], tone:'violet', href:'https://github.com/JosephMponda'},
-  {n:'05', title:'ESP32 WiFi Car', type:'IoT · Embedded Systems', desc:'A wireless vehicle control build using microcontroller hardware and motor-control electronics.', tags:['ESP32','C++','IoT'], tone:'blue', href:'https://github.com/JosephMponda'},
-  {n:'06', title:'M-265', type:'Mobile · Flutter', desc:'A phone-first social platform project built with Flutter and Firebase, with attention to constrained devices and data usage.', tags:['Flutter','Firebase','Mobile'], tone:'orange', href:'https://github.com/JosephMponda'},
-  {n:'07', title:'ElectroMech', type:'Web · Engineering', desc:'A web project connecting engineering services and digital product experiences.', tags:['Next.js','TypeScript','Web'], tone:'lime', href:'https://github.com/JosephMponda'}
+  {n:'01', title:'ElectroMech', type:'Web Development · Engineering', desc:'A web platform focused on engineering services and digital product experiences.', tags:['Next.js','TypeScript','Web'], tone:'lime', href:'https://github.com/JosephMponda'},
+  {n:'02', title:'Everest Printing', type:'Web Development · Business Website', desc:'A live website built to present Everest Printing and its services online.', tags:['Web Development','Business Website'], tone:'orange', href:'https://everesprinting.vercel.app'},
+  {n:'03', title:'GrandGaze', type:'Web Development · Healthcare · EMR', desc:'An electronic medical record platform designed around practical clinical workflows and reliable health data management.', tags:['Django','PostgreSQL','Python'], tone:'blue', href:'https://grandgaze.onrender.com'},
+  {n:'04', title:'Project Luso', type:'Web Development · Marketplace', desc:'A multi-vendor services marketplace with structured backend workflows and local payment integration planning.', tags:['Laravel','PHP','MySQL'], tone:'violet', href:'https://github.com/PeanutIncRepo/Project-Luso'},
+  {n:'05', title:'SignSpeak', type:'AI · Accessibility · Mobile', desc:'A sign-language technology project focused on making communication more accessible through speech and sign workflows.', tags:['AI','Computer Vision','Flutter'], tone:'lime', href:'https://github.com/JosephMponda'},
+  {n:'06', title:'M-265', type:'Mobile Development · Flutter', desc:'A phone-first social platform project built with Flutter and Firebase, with attention to constrained devices and data usage.', tags:['Flutter','Firebase','Mobile'], tone:'orange', href:'https://github.com/JosephMponda'},
+  {n:'07', title:'Smart Cane', type:'Embedded Systems · Assistive Tech', desc:'An assistive mobility concept exploring sensor-based obstacle awareness and practical feedback for users.', tags:['Sensors','Electronics','Prototyping'], tone:'violet', href:'https://github.com/JosephMponda'},
+  {n:'08', title:'ESP32 WiFi Car', type:'IoT · Embedded Systems', desc:'A wireless vehicle control build using microcontroller hardware and motor-control electronics.', tags:['ESP32','C++','IoT'], tone:'blue', href:'https://github.com/JosephMponda'}
 ]
 function App(){
  const hero=useRef(null), [menu,setMenu]=useState(false)
