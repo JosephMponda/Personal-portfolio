@@ -20,6 +20,21 @@ const projects = [
 ]
 function App(){
  const hero=useRef(null), [menu,setMenu]=useState(false)
+ const [request,setRequest]=useState({name:'',service:'Website design and development',details:''})
+ const requestMessage = () => `Hi Joseph,
+
+Service: ${request.service}
+Name: ${request.name.trim()}
+
+${request.details.trim()}`
+ const sendRequestEmail = () => {
+  const subject = encodeURIComponent('Service request: '+request.service)
+  const body = encodeURIComponent(requestMessage())
+  window.location.href = `mailto:mpondajoseph84@gmail.com?subject=${subject}&body=${body}`
+ }
+ const sendRequestWhatsApp = () => {
+  window.open('https://wa.me/265981951937?text='+encodeURIComponent(requestMessage()),'_blank','noopener,noreferrer')
+ }
  useEffect(()=>{const ctx=gsap.context(()=>{gsap.from('.hero .eyebrow,.hero-title,.hero-copy,.hero-actions,.hero-note',{y:28,opacity:0,duration:1,stagger:.12,ease:'power3.out'});gsap.from('.project-row',{y:35,opacity:0,duration:.7,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:'.projects',start:'top 75%'}});gsap.from('.profile-copy > *',{y:30,opacity:0,duration:.8,stagger:.12,ease:'power2.out',scrollTrigger:{trigger:'.profile-section',start:'top 70%'}});
   gsap.fromTo('.portrait-frame',{clipPath:'inset(30% 30% 30% 30% round 34px)',opacity:0},{clipPath:'inset(0% 0% 0% 0% round 34px)',opacity:1,duration:1.4,ease:'power4.out',delay:.2});
   gsap.fromTo('.portrait-frame img',{scale:1.3},{scale:1,duration:1.6,ease:'power3.out',delay:.2});
@@ -44,8 +59,26 @@ function App(){
     <div className="all-work"><a className="text-link" href="https://github.com/JosephMponda?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ArrowUpRight size={16}/></a></div>
    </section>
    <section className="about" id="about"><div className="wrap about-inner"><span className="eyebrow">02 / A LITTLE ABOUT ME</span><div className="about-content"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div><p>I study Mechanical Engineering at the Malawi University of Business and Applied Sciences. Alongside my studies, I build software and hardware projects to understand how technology works and where it creates value.</p><p>My interests span backend engineering, applied AI, embedded systems and product development. I value fundamentals, clear thinking and work that solves concrete problems.</p><a href={whatsapp} target="_blank" rel="noreferrer" className="text-link">Get in touch <ArrowUpRight size={16}/></a></div></div><div className="principles"><div><span>01</span><b>Build with intent</b><p>Start with the problem. Keep the solution focused.</p></div><div><span>02</span><b>Learn the fundamentals</b><p>Understand the system before adding complexity.</p></div><div><span>03</span><b>Make it useful</b><p>Prioritise function, reliability and real users.</p></div></div></div></section>
-   <section className="profile-section wrap"><div className="profile-copy"><span className="eyebrow">THE PERSON BEHIND THE WORK</span><h2>Good work starts<br/>with <em>curiosity.</em></h2><p>I'm interested in engineering problems where software, hardware and thoughtful design meet. If you have a project, opportunity or idea worth exploring, let's talk.</p><a className="button dark" href={whatsapp} target="_blank" rel="noreferrer">Start a project <ArrowUpRight size={17}/></a></div></section>
-   <section className="contact wrap" id="contact"><span className="eyebrow">03 / HAVE A PROJECT IN MIND?</span><h2>Let's make<br/><em>something matter.</em></h2><a className="contact-link" href={whatsapp} target="_blank" rel="noreferrer">Start a conversation <MessageCircle/></a><div className="socials"><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17}/> WhatsApp</a><a href="tel:+265981951937"><Phone size={17}/> Call {phone}</a><a href="https://www.linkedin.com/in/joseph-mponda-5217b32a5" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href="https://github.com/JosephMponda" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div></section>
+   <section className="profile-section wrap"><div className="profile-copy"><span className="eyebrow">THE PERSON BEHIND THE WORK</span><h2>Good work starts<br/>with <em>curiosity.</em></h2><p>I'm interested in engineering problems where software, hardware and thoughtful design meet. If you have a project, opportunity or idea worth exploring, let's talk.</p><a className="button dark" href="#request">Start a project <ArrowUpRight size={17}/></a></div></section>
+   <section className="contact wrap" id="contact"><span className="eyebrow">03 / HAVE A PROJECT IN MIND?</span><h2>Let's make<br/><em>something matter.</em></h2><a className="contact-link" href="#request">Start a project <ArrowUpRight/></a><div className="socials"><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17}/> WhatsApp</a><a href="tel:+265981951937"><Phone size={17}/> Call {phone}</a><a href="https://www.linkedin.com/in/joseph-mponda-5217b32a5" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href="https://github.com/JosephMponda" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div></section>
+   <section className="request-section wrap" id="request">
+    <div className="request-intro"><span className="eyebrow">04 / PROJECT ENQUIRY</span><h2>Request a<br/><em>service.</em></h2><p>Tell me what you need. Choose how you would like to send your enquiry.</p></div>
+    <form className="request-form" onSubmit={e=>e.preventDefault()}>
+     <label htmlFor="request-name">Your name</label>
+     <input id="request-name" name="name" autoComplete="name" value={request.name} onChange={e=>setRequest({...request,name:e.target.value})} placeholder="How should I address you?" />
+     <label htmlFor="request-service">Service</label>
+     <select id="request-service" name="service" value={request.service} onChange={e=>setRequest({...request,service:e.target.value})}>
+      <option>Website design and development</option><option>UI/UX design</option><option>Mobile app</option><option>Something else</option>
+     </select>
+     <label htmlFor="request-details">About your project</label>
+     <textarea id="request-details" name="details" rows="5" value={request.details} onChange={e=>setRequest({...request,details:e.target.value})} placeholder="Describe what you have in mind..." />
+     <div className="request-actions">
+      <button type="button" className="button dark" onClick={sendRequestEmail}>Send by email <ArrowUpRight size={16}/></button>
+      <button type="button" className="button outline-button" onClick={sendRequestWhatsApp}>Send on WhatsApp <MessageCircle size={16}/></button>
+      <a className="button outline-button" href="tel:+265981951937">Call me <Phone size={16}/></a>
+     </div>
+    </form>
+   </section>
   </main><footer className="footer wrap"><a className="brand" href="#top">JM<span>.</span></a><span>DESIGNED & BUILT BY JOSEPH MPONDA</span><span className="mono">© {new Date().getFullYear()}</span></footer>
  </div>
 }
