@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 import './style.css'
 
 const projects = [
-  {n:'01', title:'ElectroMech', type:'Web Development · Engineering', desc:'A web platform focused on engineering services and digital product experiences.', tags:['Next.js','TypeScript','Web'], tone:'lime', href:'https://github.com/JosephMponda'},
+  {n:'01', title:'ElectroMech', type:'Web Development · Engineering', desc:'A web platform focused on engineering services and digital product experiences.', tags:['Next.js','TypeScript','Web'], tone:'lime', href:'https://electromechmw.vercel.app'},
   {n:'02', title:'Everest Printing', type:'Web Development · Business Website', desc:'A live website built to present Everest Printing and its services online.', tags:['Web Development','Business Website'], tone:'orange', href:'https://everesprinting.vercel.app'},
   {n:'03', title:'GrandGaze', type:'Web Development · Healthcare · EMR', desc:'An electronic medical record platform designed around practical clinical workflows and reliable health data management.', tags:['Django','PostgreSQL','Python'], tone:'blue', href:'https://grandgaze.onrender.com'},
   {n:'04', title:'Project Luso', type:'Web Development · Marketplace', desc:'A multi-vendor services marketplace with structured backend workflows and local payment integration planning.', tags:['Laravel','PHP','MySQL'], tone:'violet', href:'https://github.com/PeanutIncRepo/Project-Luso'},
