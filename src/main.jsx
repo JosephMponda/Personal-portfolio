@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownRight, ArrowUpRight, Github, Mail, Menu, X, Cpu, Code2, Cog, ExternalLink } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Github, Menu, X, Cpu, Code2, Cog, ExternalLink } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -32,7 +32,7 @@ function App(){
     <div className="all-work"><a className="text-link" href="https://github.com/JosephMponda?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ArrowUpRight size={16}/></a></div>
    </section>
    <section className="about" id="about"><div className="wrap about-inner"><span className="eyebrow">02 / A LITTLE ABOUT ME</span><div className="about-content"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div><p>I study Mechanical Engineering at the Malawi University of Business and Applied Sciences. Alongside my studies, I build software and hardware projects to understand how technology works and where it creates value.</p><p>My interests span backend engineering, applied AI, embedded systems and product development. I value fundamentals, clear thinking and work that solves concrete problems.</p><a href="mailto:hello@josephmponda.com" className="text-link">Get in touch <ArrowUpRight size={16}/></a></div></div><div className="principles"><div><span>01</span><b>Build with intent</b><p>Start with the problem. Keep the solution focused.</p></div><div><span>02</span><b>Learn the fundamentals</b><p>Understand the system before adding complexity.</p></div><div><span>03</span><b>Make it useful</b><p>Prioritise function, reliability and real users.</p></div></div></div></section>
-   <section className="contact wrap" id="contact"><span className="eyebrow">03 / HAVE A PROJECT IN MIND?</span><h2>Let's make<br/><em>something matter.</em></h2><a className="contact-link" href="mailto:hello@josephmponda.com">GitHub profile <ArrowUpRight/></a><div className="socials"><a href="https://github.com/JosephMponda" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="mailto:hello@josephmponda.com"><Mail size={17}/> Email</a></div></section>
+   <section className="contact wrap" id="contact"><span className="eyebrow">03 / HAVE A PROJECT IN MIND?</span><h2>Let's make<br/><em>something matter.</em></h2><a className="contact-link" href="mailto:hello@josephmponda.com">GitHub profile <ArrowUpRight/></a><div className="socials"><a href="https://github.com/JosephMponda" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="mailto:hello@josephmponda.com"><Github size={17}/> Profile</a></div></section>
   </main><footer className="footer wrap"><a className="brand" href="#top">JM<span>.</span></a><span>DESIGNED & BUILT BY JOSEPH MPONDA</span><span className="mono">© {new Date().getFullYear()}</span></footer>
  </div>
 }
