@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Cpu, Code2, Cog, ExternalLink } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Github, Mail, Menu, X, Cpu, Code2, Cog, ExternalLink } from 'lucide-react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+gsap.registerPlugin(ScrollTrigger)
 import './style.css'
 
 const projects = [
@@ -17,7 +19,7 @@ function App(){
  const hero=useRef(null), [menu,setMenu]=useState(false)
  useEffect(()=>{const ctx=gsap.context(()=>{gsap.from('.eyebrow,.hero-title,.hero-copy,.hero-actions,.hero-note',{y:28,opacity:0,duration:1,stagger:.12,ease:'power3.out'});gsap.from('.project-row',{y:35,opacity:0,duration:.7,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:'.projects',start:'top 75%'}})},hero);return()=>ctx.revert()},[])
  return <div ref={hero}>
-  <header className="nav wrap"><a className="brand" href="#top">JM<span>.</span></a><nav className={menu?'open':''}><a href="#work" onClick={()=>setMenu(false)}>Work</a><a href="#about" onClick={()=>setMenu(false)}>About</a><a href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav><a className="nav-cta" href="mailto:hello@josephmponda.com">Let's talk <ArrowUpRight size={15}/></a><button className="menu-btn" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></header>
+  <header className="nav wrap"><a className="brand" href="#top">JM<span>.</span></a><nav className={menu?'open':''}><a href="#work" onClick={()=>setMenu(false)}>Work</a><a href="#about" onClick={()=>setMenu(false)}>About</a><a href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav><a className="nav-cta" href="https://github.com/JosephMponda" target="_blank" rel="noreferrer">Let's talk <ArrowUpRight size={15}/></a><button className="menu-btn" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></header>
   <main id="top">
    <section className="hero wrap"><div className="hero-top"><span className="eyebrow"><i/> INDEPENDENT ENGINEER & DEVELOPER <span className="mono">· MALAWI</span></span><span className="availability">OPEN TO INTERNSHIPS & COLLABORATIONS</span></div>
     <h1 className="hero-title">Building useful<br/><em>things</em> with <span className="outline">technology.</span></h1>
@@ -30,7 +32,7 @@ function App(){
     <div className="all-work"><a className="text-link" href="https://github.com/JosephMponda?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ArrowUpRight size={16}/></a></div>
    </section>
    <section className="about" id="about"><div className="wrap about-inner"><span className="eyebrow">02 / A LITTLE ABOUT ME</span><div className="about-content"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div><p>I study Mechanical Engineering at the Malawi University of Business and Applied Sciences. Alongside my studies, I build software and hardware projects to understand how technology works and where it creates value.</p><p>My interests span backend engineering, applied AI, embedded systems and product development. I value fundamentals, clear thinking and work that solves concrete problems.</p><a href="mailto:hello@josephmponda.com" className="text-link">Get in touch <ArrowUpRight size={16}/></a></div></div><div className="principles"><div><span>01</span><b>Build with intent</b><p>Start with the problem. Keep the solution focused.</p></div><div><span>02</span><b>Learn the fundamentals</b><p>Understand the system before adding complexity.</p></div><div><span>03</span><b>Make it useful</b><p>Prioritise function, reliability and real users.</p></div></div></div></section>
-   <section className="contact wrap" id="contact"><span className="eyebrow">03 / HAVE A PROJECT IN MIND?</span><h2>Let's make<br/><em>something matter.</em></h2><a className="contact-link" href="mailto:hello@josephmponda.com">hello@josephmponda.com <ArrowUpRight/></a><div className="socials"><a href="https://github.com/JosephMponda" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href="mailto:hello@josephmponda.com"><Mail size={17}/> Email</a></div></section>
+   <section className="contact wrap" id="contact"><span className="eyebrow">03 / HAVE A PROJECT IN MIND?</span><h2>Let's make<br/><em>something matter.</em></h2><a className="contact-link" href="mailto:hello@josephmponda.com">GitHub profile <ArrowUpRight/></a><div className="socials"><a href="https://github.com/JosephMponda" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="mailto:hello@josephmponda.com"><Mail size={17}/> Email</a></div></section>
   </main><footer className="footer wrap"><a className="brand" href="#top">JM<span>.</span></a><span>DESIGNED & BUILT BY JOSEPH MPONDA</span><span className="mono">© {new Date().getFullYear()}</span></footer>
  </div>
 }
